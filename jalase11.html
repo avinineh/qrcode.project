@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="j11.css">
+    <title>Document</title>
+</head>
+<body style="background-image: url('./aks.webp');">
+<div class="continer">
+    <div class="info">
+<h1>maker of qrcode</h1>
+<p>enter your internet text</p>
+    </div>
+    <form>
+        <input type="text" placeholder="enter your text with address">
+        <button type="button">make qrcode</button>
+    </form>
+</div>
+<script >
+    let generateBtn=document.querySelector("form button ")
+let qrCodeBox=document.querySelector(".qr-code")
+let qrCodeInput=document.querySelector("form input")
+let qrimage=document.querySelector(".qr-code img ")
+////////////////////////////////////////////////////////
+generateBtn.addEventListener('click',function(){
+    let qrvalue=qrCodeInput.value
+
+if(!qrvalue){
+   return alert("plz enter u address ")
+}
+generateBtn.innerHTML="درحال تولید QRکد"
+
+qrimage.src= `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${qrvalue}`
+qrimage.addEventListener("load",function(){
+
+qrCodeBox.classList.remove("hidden")
+generateBtn.innerHTML=" تولید QRکد"
+
+})
+})
+
+</script>
+</body>
+</html>
+
